@@ -57,19 +57,52 @@ const getEventById = async (req, res) => {
 }
 
 const updateEvent = async (req, res) => {
-    try{
+    try {
         const event = await Event.findById(req.params.id);
-        if(!event || event.status === "cancelled") return res.status(404).json({message : "Event not found"});
-        if(event.createdBy.toString() !== req.user._id.toString()){
-            return res.status(403).json({message : "You are not authorized to update this event"});
+
+        if (!event || event.status === "cancelled") {
+            return res.status(404).json({ message: "Event not found" });
         }
-        const updatedEvent = await Event.findByIdAndUpdate(req.params.id, { $set: req.body }, {new: true});
+
+        if (event.createdBy.toString() !== req.user._id.toString()) {
+            return res.status(403).json({ message: "You are not authorized to update this event" });
+        }
+
+        const allowedFields = [
+            "title",
+            "description",
+            "date",
+            "time",
+            "venue",
+            "eligibility",
+            "isPaid",
+            "registrationFee",
+            "deadline"
+        ];
+
+        const updateData = {};
+
+        allowedFields.forEach((field) => {
+            if (req.body[field] !== undefined) {
+                updateData[field] = req.body[field];
+            }
+        });
+
+        const updatedEvent = await Event.findByIdAndUpdate(
+            req.params.id,
+            { $set: updateData },
+            {
+                new: true,
+                runValidators: true
+            }
+        );
+
         res.status(200).json(updatedEvent);
+    } catch (error) {
+        res.status(500).json({ message: error.message });
     }
-    catch(error){
-        res.status(500).json({message : error.message});
-    }
-}
+};
+
 
 const cancelEvent = async (req, res) => {
     try{

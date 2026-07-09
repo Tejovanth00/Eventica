@@ -1,24 +1,33 @@
-import {Link } from "react-router-dom";
-export default function Card({ event }) {
+import { Link } from "react-router-dom";
+
+export default function Card({ event, children }) {
     return (
-        <div className="bg-white shadow-md rounded-lg p-4">
-            <h3 className="text-lg font-bold">{event.title}</h3>
-            <p className="text-gray-600">Date: {new Date(event.date).toLocaleDateString('en-IN', {
+        <div className="rounded-lg border-2 border-[#0b4b2d]/20 bg-[#fffaf0] p-5 shadow-[5px_5px_0_#ffc21a]">
+            <h3 className="text-xl font-black text-[#0b4b2d]">{event.title}</h3>
+            <div className="mt-3 space-y-1 text-sm text-[#123629]">
+            <p>Date: {new Date(event.date).toLocaleDateString('en-IN', {
                 day: 'numeric',
                 month: 'long',
                 year: 'numeric'
             })}</p>
-            <p className="text-gray-600">Time: {event.time}</p>
-            <p className="text-gray-600">Venue: {event.venue}</p>
-            {event.isPaid && <p className="text-gray-600">Registration Fee: ${event.registrationFee}</p>}
+            <p>Time: {event.time}</p>
+            <p>Venue: {event.venue}</p>
+            {event.isPaid && <p>Registration Fee: ₹{event.registrationFee}</p>}
             {event.deadline && (
             <p>Deadline: {new Date(event.deadline).toLocaleDateString('en-IN', {
                 day: 'numeric', month: 'long', year: 'numeric'
             })}</p>
             )}
-            <button className="mt-4 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
-                <Link to={`/events/${event._id}`}>View Details</Link>
-            </button>
+            </div>
+            <div className="mt-4 flex flex-wrap gap-3">
+                <Link
+                    to={`/events/${event._id}`}
+                    className="rounded-md bg-[#f44325] px-4 py-2 text-sm font-bold text-[#fffaf0] transition hover:bg-[#d93418]"
+                >
+                    View Details
+                </Link>
+                {children}
+            </div>
         </div>
     );
 }

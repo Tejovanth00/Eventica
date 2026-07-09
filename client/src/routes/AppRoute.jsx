@@ -6,6 +6,7 @@ import Events from "../pages/Events";
 import EventDetail from "../pages/EventDetail";
 import Dashboard from "../pages/Dashboard";
 import CreateEvent from "../pages/CreateEvent";
+import UpdateEvent from "../pages/UpdateEvent";
 
 function AppRoute() {
   return (
@@ -40,6 +41,11 @@ function AppRoute() {
           </ProtectedRoute>
         }
       />
+      <Route path="/update/:id" element={
+        <ProtectedRoute role="clubhead">
+            <UpdateEvent />
+        </ProtectedRoute>
+      } />
       <Route path="/" element={<Navigate to="/events" />} />
       <Route path="*" element={<Navigate to="/events" />} />
     </Routes>

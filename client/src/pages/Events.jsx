@@ -8,7 +8,6 @@ export default function Events() {
     const [error, setError] = useState(null);
 
     useEffect(() => {
-        setLoading(true);
         const fetchEvents = async () => {
             try {
                 const response = await api.get("/events");
@@ -22,23 +21,28 @@ export default function Events() {
         };
         fetchEvents();
     },[]);
-    return(<div>
-        {loading && <div className="flex items-center justify-center min-h-screen bg-gray-100">
-        <div className="w-16 h-16 border-4 border-blue-500 border-dashed rounded-full animate-spin"></div>
-        </div>}
-        <div className="text-center my-4">
-            <h1 className="text-3xl font-bold text-[#0b4b2d]">Upcoming Events</h1>
-        </div>
-        {error && <div className="text-red-500 text-center">{error}</div>}
-        {error && <div>Error: {error}</div>}
-        {!loading && !error && (
-            <div>
-                {events.map((event) => (
-                    <Card key={event._id} event={event} />
-                ))}
-            </div>
-        )}
-    </div>
+    return (
+        <div className="min-h-screen bg-[#efe9dc] px-4 py-10">
+            <div className="mx-auto max-w-5xl">
+                <div className="mb-8 text-center">
+                    <p className="text-sm font-bold uppercase tracking-widest text-[#f44325]">Eventica</p>
+                    <h1 className="text-3xl font-black text-[#0b4b2d]">Upcoming Events</h1>
+                </div>
 
+                {loading && (
+                    <div className="text-center font-bold text-[#0b4b2d]">Loading...</div>
+                )}
+
+                {error && <div className="text-center text-sm font-bold text-[#f44325]">{error}</div>}
+
+                {!loading && !error && (
+                    <div className="grid gap-5 md:grid-cols-2">
+                        {events.map((event) => (
+                            <Card key={event._id} event={event} />
+                        ))}
+                    </div>
+                )}
+            </div>
+        </div>
     );
 }
