@@ -52,15 +52,15 @@ const eventSchema = new mongoose.Schema({
     enum: ["upcoming" , "cancelled", "completed"],
     default: "upcoming",
     },
-    isPaid:{
+  isPaid:{
         type : Boolean, 
         default : false,
     },
-    registrationFee: {
+  registrationFee: {
         type : Number,
         default : 0,
     },
-    deadline: {
+  deadline: {
       type: Date,
   }
 

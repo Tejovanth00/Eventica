@@ -90,9 +90,21 @@ const cancelRegistration = async (req, res) => {
     }
 };
 
+const getRegistrationCount = async (req, res) => {
+    try {
+        const eventId = req.params.id;
+        const count = await Register.countDocuments({ event: eventId });
+        const clubhead = await Event.findById(eventId).populate('createdBy');
+        res.status(200).json({ count ,headName : clubhead.createdBy.name , headEmail : clubhead.createdBy.email, headDepartment : clubhead.createdBy.department });
+    } catch (error) {
+        res.status(500).json({ message: "Error fetching registration count", error });
+    }
+};
+
 module.exports = {
     registerForEvent,
     getMyRegistrations,
     getEventRegistrations,
-    cancelRegistration
+    cancelRegistration,
+    getRegistrationCount
 };

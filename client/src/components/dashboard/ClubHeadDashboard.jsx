@@ -2,12 +2,15 @@ import api from "../../services/api";
 import { useEffect, useState } from "react";
 import {useNavigate} from "react-router-dom";
 import Card from "../Card";
-
+import {useAuth} from "../../context/AuthContext";
+import LoadingState from "../LoadingState";
 
 export default function ClubHeadDashboard() {
     const [events, setEvents] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const {logout} = useAuth();
+    const [myregisters,setmyregister] = useState([]);
     useEffect(() => {
         const fetchData = async () => {
             try {
@@ -35,7 +38,7 @@ export default function ClubHeadDashboard() {
         }
     };
 
-    if (loading) return <div className="min-h-screen bg-[#efe9dc] px-4 py-10 text-center font-bold text-[#0b4b2d]">Loading...</div>;
+    if (loading) return <LoadingState message="Loading dashboard..." />;
     if (error) return <div className="min-h-screen bg-[#efe9dc] px-4 py-10 text-center font-bold text-[#f44325]">Error: {error.message}</div>;
 
     return (
@@ -54,24 +57,41 @@ export default function ClubHeadDashboard() {
                     </button>
                 </div>
 
-                <div className="grid gap-5 md:grid-cols-2">
-                    {events.map((event) => (
-                        <Card key={event._id} event={event}>
-                            <button
-                                onClick={() => navigate(`/update/${event._id}`)}
-                                className="rounded-md border-2 border-[#0b4b2d] px-4 py-2 text-sm font-bold text-[#0b4b2d] transition hover:bg-[#ffc21a]"
-                            >
-                                Update
-                            </button>
-                            <button
-                                onClick={() => cancelEvent(event._id)}
-                                className="rounded-md border-2 border-[#0b4b2d] px-4 py-2 text-sm font-bold text-[#0b4b2d] transition hover:bg-[#ffc21a]"
-                            >
-                                Cancel
-                            </button>
-                        </Card>
-                    ))}
-                </div>
+                {events.length > 0 ? (
+                    <div className="grid gap-5 md:grid-cols-2">
+                        {events.map((event) => (
+                            <Card key={event._id} event={event}>
+                                <button
+                                    onClick={() => navigate(`/update/${event._id}`)}
+                                    className="rounded-md border-2 border-[#0b4b2d] px-4 py-2 text-sm font-bold text-[#0b4b2d] transition hover:bg-[#ffc21a]"
+                                >
+                                    Update
+                                </button>
+                                <button
+                                    onClick={() => cancelEvent(event._id)}
+                                    className="rounded-md border-2 border-[#0b4b2d] px-4 py-2 text-sm font-bold text-[#0b4b2d] transition hover:bg-[#ffc21a]"
+                                >
+                                    Cancel
+                                </button>
+                            </Card>
+                        ))}
+                    </div>
+                ) : (
+                    <div className="rounded-lg border-2 border-[#0b4b2d]/20 bg-[#fffaf0] p-6 text-center font-bold text-[#0b4b2d]">
+                        You have not created any events yet.
+                    </div>
+                )}
+            </div>
+            <div>
+                
+            </div>
+            <div className="mx-auto mt-8 max-w-5xl">
+                <button
+                    onClick={()=>{logout();navigate("/login")}}
+                    className="rounded-md border-2 border-[#0b4b2d] px-4 py-2 text-sm font-bold text-[#0b4b2d] transition hover:bg-[#ffc21a]"
+                >
+                    Logout
+                </button>
             </div>
         </div>
     );

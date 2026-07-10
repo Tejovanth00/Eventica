@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import EventForm from "../components/EventForm";
+import LoadingState from "../components/LoadingState";
 import api from "../services/api";
 
 export default function UpdateEvent() {
@@ -23,11 +24,7 @@ export default function UpdateEvent() {
     };
 
     if (!event) {
-        return (
-            <div className="min-h-screen bg-[#efe9dc] px-4 py-10 text-center font-bold text-[#0b4b2d]">
-                Loading...
-            </div>
-        );
+        return <LoadingState message="Loading event..." />;
     }
 
     return (

@@ -1,6 +1,7 @@
 import api from "../services/api";
 import { useEffect, useState } from "react";
 import Card from "../components/Card";
+import LoadingState from "../components/LoadingState";
 
 export default function Events() {
     const [events, setEvents] = useState([]);
@@ -29,18 +30,22 @@ export default function Events() {
                     <h1 className="text-3xl font-black text-[#0b4b2d]">Upcoming Events</h1>
                 </div>
 
-                {loading && (
-                    <div className="text-center font-bold text-[#0b4b2d]">Loading...</div>
-                )}
+                {loading && <LoadingState message="Loading events..." />}
 
                 {error && <div className="text-center text-sm font-bold text-[#f44325]">{error}</div>}
 
                 {!loading && !error && (
-                    <div className="grid gap-5 md:grid-cols-2">
-                        {events.map((event) => (
-                            <Card key={event._id} event={event} />
-                        ))}
-                    </div>
+                    events.length > 0 ? (
+                        <div className="grid gap-5 md:grid-cols-2">
+                            {events.map((event) => (
+                                <Card key={event._id} event={event} />
+                            ))}
+                        </div>
+                    ) : (
+                        <div className="rounded-lg border-2 border-[#0b4b2d]/20 bg-[#fffaf0] p-6 text-center font-bold text-[#0b4b2d]">
+                            No upcoming events yet.
+                        </div>
+                    )
                 )}
             </div>
         </div>

@@ -6,6 +6,7 @@ const protect = require('../middlewares/protect');
 
 router.post('/', protect, registrationController.registerForEvent);
 router.get('/my', protect, registrationController.getMyRegistrations);
+router.get('/:id', registrationController.getRegistrationCount);
 router.get('/event/:eventId', protect, roleCheck('clubhead'), registrationController.getEventRegistrations);
 router.put('/:id/cancel', protect, roleCheck('clubhead'), registrationController.cancelRegistration);
 

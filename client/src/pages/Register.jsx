@@ -15,6 +15,7 @@ export default function Register() {
     const [rollno, setRollno] = useState("");
     const [college, setCollege] = useState("");
     const [error, setError] = useState(null);
+    const [buttonDisabled, setButtonDisabled] = useState(false);
     const navigate = useNavigate();
 
     const inputClass = "w-full rounded-md border-2 border-[#0b4b2d]/20 bg-[#fffaf0] px-3 py-2 text-[#123629] outline-none transition placeholder:text-[#6f7f70] focus:border-[#f44325] focus:ring-2 focus:ring-[#ffc21a]/50";
@@ -26,6 +27,7 @@ export default function Register() {
             setError("Passwords do not match");
             return;
         }
+        setButtonDisabled(true);
         try {
             const response = await api.post("/auth/register", { name, email, password, department, educationLevel, year, gender, rollno, college });
             if(response.status === 201) {
@@ -39,6 +41,9 @@ export default function Register() {
             } else {
                 setError("An error occurred. Please try again.");
             }
+        }
+        finally {
+            setButtonDisabled(false);
         }
     };
 
@@ -200,8 +205,9 @@ export default function Register() {
                             ))}
                         </datalist>
                     </div>
-                    <button
+                        <button
                         type="submit"
+                        disabled={buttonDisabled} 
                         className="w-full rounded-md bg-[#f44325] px-4 py-2 font-bold text-[#fffaf0] transition hover:bg-[#d93418] focus:outline-none focus:ring-2 focus:ring-[#ffc21a]"
                     >
                         Register
