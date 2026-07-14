@@ -4,6 +4,7 @@ import {useNavigate} from "react-router-dom";
 import Card from "../Card";
 import {useAuth} from "../../context/AuthContext";
 import LoadingState from "../LoadingState";
+import Participants from "../../pages/Participants";
 
 export default function ClubHeadDashboard() {
     const [events, setEvents] = useState([]);
@@ -11,6 +12,7 @@ export default function ClubHeadDashboard() {
     const [error, setError] = useState(null);
     const {logout} = useAuth();
     const [myregisters,setmyregister] = useState([]);
+    
     useEffect(() => {
         const fetchData = async () => {
             try {
@@ -61,6 +63,7 @@ export default function ClubHeadDashboard() {
                     <div className="grid gap-5 md:grid-cols-2">
                         {events.map((event) => (
                             <Card key={event._id} event={event}>
+                                <button onClick={()=> navigate(`/participants/${event._id}`)}> View participants</button>
                                 <button
                                     onClick={() => navigate(`/update/${event._id}`)}
                                     className="rounded-md border-2 border-[#0b4b2d] px-4 py-2 text-sm font-bold text-[#0b4b2d] transition hover:bg-[#ffc21a]"

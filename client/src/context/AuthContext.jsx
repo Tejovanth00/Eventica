@@ -23,6 +23,7 @@ export default function AuthProvider(props) {
         setToken(null);
         localStorage.removeItem('token');   
         localStorage.removeItem('user');
+        window.location.href = '/login';
     }
 
     return (

@@ -46,6 +46,11 @@ function AppRoute() {
             <UpdateEvent />
         </ProtectedRoute>
       } />
+      <Route path="/participants/:eventId" element={
+      <ProtectedRoute role="clubhead">
+        <Participants />
+      </ProtectedRoute>
+    } />
       <Route path="/" element={<Navigate to="/events" />} />
       <Route path="*" element={<Navigate to="/events" />} />
     </Routes>
