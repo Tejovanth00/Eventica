@@ -7,6 +7,7 @@ import EventDetail from "../pages/EventDetail";
 import Dashboard from "../pages/Dashboard";
 import CreateEvent from "../pages/CreateEvent";
 import UpdateEvent from "../pages/UpdateEvent";
+import Participants from "../pages/Participants";
 
 function AppRoute() {
   return (
